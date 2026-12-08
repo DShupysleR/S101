@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>
+        Tablet layout
+      </title>
+      <style>
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: Georgia, "Times New Roman", serif;
+          background: indigo;
+          padding: 20px 0;
+        }
+
+        /* Wrapper per a tota la maquetacio */
+        .wrapper {
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        /* Blocs principals en negre "HEADER", "MAIN", "FOOTER" */
+        .site-header,
+        .site-main,
+        .site-footer {
+          background: black;
+          padding: 40px;
+          margin-bottom: 25px;
+        }
+
+        /* HEADER */
+        .top-bar {
+          display: flex;
+          justify-content: space-between;
+          gap: 35px;
+          background: indigo;
+          padding: 35px;
+          margin-bottom: 20px;
+        }
+
+        .logo,
+        .main-nav,
+        .social {
+          background: pink;
+          padding: 15px;
+          color: #000;
+        }
+
+        .logo   { flex: 0 0 18%; }
+        .main-nav { flex: 1; }
+        .social { flex: 0 0 18%; }
+
+        .banner-wrapper {
+          background: orangered;
+          padding: 35px;
+        }
+
+        .banner {
+          background: gold;
+          padding: 25px 15px;
+          font-size: 25pt;
+          font-weight: bold;
+          color: #000;
+        }
+
+        /* MAIN */
+        .site-main {
+          display: flex;
+          justify-content: space-between;
+          gap: 35px;
+        }
+
+        .content {
+          flex: 1;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 30px 20px;
+          background: grey;
+          padding: 35px;
+        }
+
+        .article {
+          flex: 0 0 calc(50% - 10px);
+          background: lightskyblue;
+          padding: 15px;
+          color: #000;
+        }
+
+        .secondary-nav {
+          flex: 0 0 100%;
+          background: lightblue;
+          padding: 15px;
+          color: #000;
+        }
+
+        .sidebar {
+          display: flex;
+          flex-direction: column;
+          flex: 0 0 22%;
+          gap: 15px;
+          align-self: stretch;
+          background: coral;
+          padding: 35px 25px;
+        }
+
+        .ad {
+          background: gold;
+          padding: 15px;
+          color: #000;
+        }
+
+        /* FOOTER */
+        .footer-content {
+          background: yellow;
+          padding: 15px;
+          color: #000;
+        }
+
+        /* TABLET */
+        @media (max-width: 768px) {
+          .wrapper {
+            padding: 0 15px;
+          }
+
+          .site-header,
+          .site-main,
+          .site-footer {
+            padding: 25px;
+            margin-bottom: 20px;
+          }
+
+          /* HEADER: logo, nav i social stacked */
+          .top-bar {
+            flex-direction: column;
+            gap: 20px;
+            padding: 25px;
+          }
+
+          .logo,
+          .main-nav,
+          .social {
+            flex: none;
+          }
+
+          .banner-wrapper {
+            padding: 25px;
+          }
+
+          /* MAIN: la barra lateral canvia a devall del contingut */
+          .site-main {
+            flex-direction: column;
+            gap: 25px;
+          }
+
+          .content {
+            padding: 25px;
+            gap: 20px;
+          }
+
+          .sidebar {
+            flex: none;
+            padding: 25px;
+          }
+        }
+      </style>
+    </head>
+    <body>
+
+      <div class="wrapper">
+
+        <!-- Header -->
+        <header class="site-header">
+          <div class="top-bar">
+            <div class="logo">.logo</div>
+            <nav class="main-nav">.nav</nav>
+            <div class="social">.social</div>
+          </div>
+          <div class="banner-wrapper">
+            <div class="banner">.banner</div>
+          </div>
+        </header>
+
+        <!-- Main -->
+        <main class="site-main">
+          <section class="content">
+            <article class="article">.article</article>
+            <article class="article">.article</article>
+            <article class="article">.article</article>
+            <article class="article">.article</article>
+            <nav class="secondary-nav">.navegacion</nav>
+          </section>
+
+          <aside class="sidebar">
+            <div class="ad">.publicidad</div>
+            <div class="ad">.publicidad</div>
+          </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <div class="footer-content">.pie</div>
+        </footer>
+
+      </div>
+
+    </body>
+  </html>
