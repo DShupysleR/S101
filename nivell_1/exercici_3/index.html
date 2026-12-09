@@ -169,6 +169,7 @@
             padding: 25px;
           }
         }
+        
         /* MOBIL */
         @media (max-width: 480px) {
           .wrapper {
@@ -179,20 +180,11 @@
           .site-main,
           .site-footer {
             padding: 20px;
-            margin-bottom: 20px;
           }
 
           /* HEADER: logo, nav i social stacked */
           .top-bar {
-            flex-direction: column;
-            gap: 20px;
             padding: 20px;
-          }
-
-          .logo,
-          .main-nav,
-          .social {
-            flex: none;
           }
 
           .banner-wrapper {
@@ -203,26 +195,18 @@
             font-size: 15pt;
           }
 
-          /* MAIN: la barra lateral canvia a devall del contingut */
-          .site-main {
-            flex-direction: column;
-            gap: 25px;
-          }
+          /* MAIN: els articles ocupen tota l'amplada */
 
           .article {
           flex: 0 0 100%;
-          background: lightskyblue;
           padding: 10px;
-          color: #000;
         }
 
           .content {
             padding: 20px;
-            gap: 20px;
           }
 
           .sidebar {
-            flex: none;
             padding: 20px;
           }
         }
