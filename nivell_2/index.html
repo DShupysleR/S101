@@ -88,8 +88,6 @@
       opacity: 0.7;
     }
 
-    /* Menu: the list is a flex row; space-around spreads the five links
-       evenly across the free space, like in the reference. */
     .main-nav {
       flex: 1;
     }
@@ -122,7 +120,6 @@
       font-size: 1.25rem;
     }
 
-    /* Roll-over. :focus-visible gives keyboard users the same feedback. */
     .main-nav a:hover,
     .main-nav a:focus-visible,
     .social a:hover,
@@ -130,8 +127,6 @@
       color: var(--color-accent);
     }
 
-    /* Quote box: the translucent rectangle is the wrapper (rgba background),
-       so the background image shows through it. */
     .banner-wrapper {
       width: 85%;
       margin: 140px auto 0;
@@ -139,8 +134,6 @@
       background: rgba(0, 0, 0, 0.1);
     }
 
-    /* Semi-transparent text: the alpha goes in the colour (rgba) and not in
-       "opacity", because opacity would also fade the element's box. */
     .banner {
       font-family: var(--font-serif);
       font-size: 2rem;
@@ -149,7 +142,6 @@
       color: rgba(244, 135, 90, 0.85);
     }
 
-    /* MAIN */
     .site-main {
       display: flex;
       justify-content: space-between;
@@ -321,16 +313,13 @@
 
   <div class="wrapper">
 
-    <!-- Header -->
     <header class="site-header">
       <div class="top-bar">
         <div class="logo">
           <a href="#">
-            <img src="images/logo.png" alt="Logotipo de la web, ir al inicio" width="232" height="221">
+            <img src="images/logo.png" alt="Logotipo de la web, ir al inicio" width="230" height="220">
           </a>
         </div>
-
-        <!-- aria-label tells screen readers what this navigation is for. -->
         <nav class="main-nav" aria-label="Principal">
           <ul>
             <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>Inicio</a></li>
@@ -340,30 +329,22 @@
             <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-contact"></use></svg>Contacto</a></li>
           </ul>
         </nav>
-
-        <!-- Icon-only links have no visible text, so each one needs an
-             aria-label to have an accessible name. -->
         <div class="social">
           <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
           <a href="#" aria-label="Twitter"><svg class="icon" aria-hidden="true"><use href="#icon-twitter"></use></svg></a>
         </div>
       </div>
-
-      <!-- The quote is the main heading of the page, hence <h1>. The opening
-           mark is also ” to copy the reference exactly (Spanish would normally
-           use « »). -->
       <div class="banner-wrapper">
         <h1 class="banner">”Disfruta de la experiencia de otros viajeros”</h1>
       </div>
     </header>
 
-    <!-- Main -->
     <main class="site-main">
       <section class="content">
-        <article class="article">.article</article>
-        <article class="article">.article</article>
-        <article class="article">.article</article>
-        <article class="article">.article</article>
+        <article class="article">.articulo</article>
+        <article class="article">.articulo</article>
+        <article class="article">.articulo</article>
+        <article class="article">.articulo</article>
         <nav class="secondary-nav">.navegacion</nav>
       </section>
 
@@ -373,7 +354,6 @@
       </aside>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-content">.pie</div>
     </footer>
