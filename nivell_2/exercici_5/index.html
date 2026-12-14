@@ -257,6 +257,8 @@
       color: black;
     }
 
+    /* Decision: Cambiar la max-width a 950 px aprox para que las tablets grandes no se vean los articulos a dos columnas */
+
     @media (max-width: 768px) {
       .wrapper {
         padding: 0 15px;
@@ -314,7 +316,6 @@
         padding: 25px;
       }
 
-      /* ARTICULOS: Comprobar que en tablet se lea bien a dos columnas, quedaba pequeño a 130px */
       .article-img {
         height: 160px;
       }
@@ -323,13 +324,14 @@
         font-size: 1.25rem;
       }
 
+      /* ARTICULOS: Comprobar que en tablet se lea bien a dos columnas, quedaba pequeño a 130px */
       .article-text {
-        column-gap: 16px;
-        font-size: 0.9375rem;
+        column-count: 1;
+        font-size: 0.8rem;
         hyphens: auto;
       }
     }
-
+    /* Moviles peques */
     @media (max-width: 480px) {
       .wrapper {
         padding: 0 10px;
