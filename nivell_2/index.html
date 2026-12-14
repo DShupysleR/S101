@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo en Japón</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Roboto&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-accent: coral;
+      --color-nav: grey;
+      --font-sans: "Roboto", Arial, sans-serif;
+      --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: white;
+      padding: 20px 0;
+    }
+
+    .sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .icon {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .site-main,
+    .site-footer {
+      background: black;
+      padding: 40px;
+      margin-bottom: 25px;
+    }
+
+    .site-header {
+      background: whitesmoke url("images/header.jpg") no-repeat center;
+      padding: 50px 20px 0;
+      margin-bottom: 25px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .logo {
+      flex: 0 0 auto;
+    }
+
+    .logo a {
+      display: block;
+    }
+
+    .logo img {
+      display: block;
+      width: 66px;
+      height: auto;
+      transition: opacity 0.3s;
+    }
+
+    .logo a:hover img,
+    .logo a:focus-visible img {
+      opacity: 0.7;
+    }
+
+    /* Menu: the list is a flex row; space-around spreads the five links
+       evenly across the free space, like in the reference. */
+    .main-nav {
+      flex: 1;
+    }
+
+    .main-nav ul {
+      display: flex;
+      justify-content: space-around;
+      list-style: none;
+    }
+
+    .social {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 20px;
+    }
+
+    .main-nav a,
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-nav);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social a {
+      font-size: 1.25rem;
+    }
+
+    /* Roll-over. :focus-visible gives keyboard users the same feedback. */
+    .main-nav a:hover,
+    .main-nav a:focus-visible,
+    .social a:hover,
+    .social a:focus-visible {
+      color: var(--color-accent);
+    }
+
+    /* Quote box: the translucent rectangle is the wrapper (rgba background),
+       so the background image shows through it. */
+    .banner-wrapper {
+      width: 85%;
+      margin: 140px auto 0;
+      padding: 20px 20px 70px;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Semi-transparent text: the alpha goes in the colour (rgba) and not in
+       "opacity", because opacity would also fade the element's box. */
+    .banner {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      text-align: center;
+      color: rgba(244, 135, 90, 0.85);
+    }
+
+    /* MAIN */
+    .site-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px 20px;
+      background: grey;
+      padding: 35px;
+    }
+
+    .article {
+      flex: 0 0 calc(50% - 10px);
+      background: lightskyblue;
+      padding: 15px;
+      color: #000;
+    }
+
+    .secondary-nav {
+      flex: 0 0 100%;
+      background: lightblue;
+      padding: 15px;
+      color: #000;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 22%;
+      gap: 15px;
+      align-self: stretch;
+      background: coral;
+      padding: 35px 25px;
+    }
+
+    .ad {
+      background: gold;
+      padding: 15px;
+      color: #000;
+    }
+
+    .footer-content {
+      background: yellow;
+      padding: 15px;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .wrapper {
+        padding: 0 15px;
+      }
+
+      .site-main,
+      .site-footer {
+        padding: 25px;
+        margin-bottom: 20px;
+      }
+
+      .site-header {
+        padding: 30px 25px 0;
+        margin-bottom: 20px;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .main-nav,
+      .social {
+        flex: none;
+      }
+
+      .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 24px;
+      }
+
+      .banner-wrapper {
+        width: 100%;
+        margin-top: 50px;
+        padding: 30px 20px 50px;
+      }
+
+      .banner {
+        font-size: 1.75rem;
+      }
+
+      .site-main {
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .content {
+        padding: 25px;
+        gap: 20px;
+      }
+
+      .sidebar {
+        flex: none;
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrapper {
+        padding: 0 10px;
+      }
+
+      .site-main,
+      .site-footer {
+        padding: 20px;
+      }
+
+      .site-header {
+        padding: 25px 20px 0;
+      }
+
+      .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .main-nav a {
+        padding: 8px 12px;
+      }
+
+      .banner-wrapper {
+        margin-top: 30px;
+        padding: 25px 15px 40px;
+      }
+
+      .banner {
+        font-size: 1.4rem;
+      }
+
+      .article {
+        flex: 0 0 100%;
+        padding: 10px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .sidebar {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-home" viewBox="0 0 640 640"><path d="M298.2 72.6C310.5 61.2 329.5 61.2 341.7 72.6L432 156.3L432 144C432 126.3 446.3 112 464 112L496 112C513.7 112 528 126.3 528 144L528 245.5L565.8 280.6C575.4 289.6 578.6 303.5 573.8 315.7C569 327.9 557.2 336 544 336L528 336L528 512C528 547.3 499.3 576 464 576L176 576C140.7 576 112 547.3 112 512L112 336L96 336C82.8 336 71 327.9 66.2 315.7C61.4 303.5 64.6 289.5 74.2 280.6L298.2 72.6zM304 384C277.5 384 256 405.5 256 432L256 528L384 528L384 432C384 405.5 362.5 384 336 384L304 384z"/></symbol>
+    <symbol id="icon-routes" viewBox="0 0 640 640"><path d="M576 112C576 100.9 570.3 90.6 560.8 84.8C551.3 79 539.6 78.4 529.7 83.4L413.5 141.5L234.1 81.6C226 78.9 217.3 79.5 209.7 83.3L81.7 147.3C70.8 152.8 64 163.9 64 176L64 528C64 539.1 69.7 549.4 79.2 555.2C88.7 561 100.4 561.6 110.3 556.6L226.4 498.5L399.7 556.3C395.4 549.9 391.2 543.2 387.1 536.4C376.1 518.1 365.2 497.1 357.1 474.6L255.9 440.9L255.9 156.4L383.9 199.1L383.9 298.4C414.9 262.6 460.9 240 511.9 240C534.5 240 556.1 244.4 575.9 252.5L576 112zM512 288C445.7 288 392 340.8 392 405.9C392 474.8 456.1 556.3 490.6 595.2C502.2 608.2 521.9 608.2 533.5 595.2C568 556.3 632.1 474.8 632.1 405.9C632.1 340.8 578.4 288 512.1 288zM472 408C472 385.9 489.9 368 512 368C534.1 368 552 385.9 552 408C552 430.1 534.1 448 512 448C489.9 448 472 430.1 472 408z"/></symbol>
+    <symbol id="icon-hotels" viewBox="0 0 640 640"><path d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96zM416 232L416 408C416 421.3 405.3 432 392 432C378.7 432 368 421.3 368 408L368 344L272 344L272 408C272 421.3 261.3 432 248 432C234.7 432 224 421.3 224 408L224 232C224 218.7 234.7 208 248 208C261.3 208 272 218.7 272 232L272 296L368 296L368 232C368 218.7 378.7 208 392 208C405.3 208 416 218.7 416 232z"/></symbol>
+    <symbol id="icon-flights" viewBox="0 0 640 640"><path d="M552 264C582.9 264 608 289.1 608 320C608 350.9 582.9 376 552 376L424.7 376L265.5 549.6C259.4 556.2 250.9 560 241.9 560L198.2 560C187.3 560 179.6 549.3 183 538.9L237.3 376L137.6 376L84.8 442C81.8 445.8 77.2 448 72.3 448L52.5 448C42.1 448 34.5 438.2 37 428.1L64 320L37 211.9C34.4 201.8 42.1 192 52.5 192L72.3 192C77.2 192 81.8 194.2 84.8 198L137.6 264L237.3 264L183 101.1C179.6 90.7 187.3 80 198.2 80L241.9 80C250.9 80 259.4 83.8 265.5 90.4L424.7 264L552 264z"/></symbol>
+    <symbol id="icon-contact" viewBox="0 0 640 640"><path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 640 640"><path d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L258.2 544L258.2 398.2L205.4 398.2L205.4 320L258.2 320L258.2 286.3C258.2 199.2 297.6 158.8 383.2 158.8C399.4 158.8 427.4 162 438.9 165.2L438.9 236C432.9 235.4 422.4 235 409.3 235C367.3 235 351.1 250.9 351.1 292.2L351.1 320L434.7 320L420.3 398.2L351 398.2L351 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96z"/></symbol>
+    <symbol id="icon-twitter" viewBox="0 0 640 640"><path d="M523.4 215.7C523.7 220.2 523.7 224.8 523.7 229.3C523.7 368 418.1 527.9 225.1 527.9C165.6 527.9 110.4 510.7 64 480.8C72.4 481.8 80.6 482.1 89.3 482.1C138.4 482.1 183.5 465.5 219.6 437.3C173.5 436.3 134.8 406.1 121.5 364.5C128 365.5 134.5 366.1 141.3 366.1C150.7 366.1 160.1 364.8 168.9 362.5C120.8 352.8 84.8 310.5 84.8 259.5L84.8 258.2C98.8 266 115 270.9 132.2 271.5C103.9 252.7 85.4 220.5 85.4 184.1C85.4 164.6 90.6 146.7 99.7 131.1C151.4 194.8 229 236.4 316.1 240.9C314.5 233.1 313.5 225 313.5 216.9C313.5 159.1 360.3 112 418.4 112C448.6 112 475.9 124.7 495.1 145.1C518.8 140.6 541.6 131.8 561.7 119.8C553.9 144.2 537.3 164.6 515.6 177.6C536.7 175.3 557.2 169.5 576 161.4C561.7 182.2 543.8 200.7 523.4 215.7z"/></symbol>
+  </svg>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="top-bar">
+        <div class="logo">
+          <a href="#">
+            <img src="images/logo.png" alt="Logotipo de la web, ir al inicio" width="232" height="221">
+          </a>
+        </div>
+
+        <!-- aria-label tells screen readers what this navigation is for. -->
+        <nav class="main-nav" aria-label="Principal">
+          <ul>
+            <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>Inicio</a></li>
+            <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-routes"></use></svg>Rutas</a></li>
+            <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-hotels"></use></svg>Hoteles</a></li>
+            <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-flights"></use></svg>Vuelos</a></li>
+            <li><a href="#"><svg class="icon" aria-hidden="true"><use href="#icon-contact"></use></svg>Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Icon-only links have no visible text, so each one needs an
+             aria-label to have an accessible name. -->
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+          <a href="#" aria-label="Twitter"><svg class="icon" aria-hidden="true"><use href="#icon-twitter"></use></svg></a>
+        </div>
+      </div>
+
+      <!-- The quote is the main heading of the page, hence <h1>. The opening
+           mark is also ” to copy the reference exactly (Spanish would normally
+           use « »). -->
+      <div class="banner-wrapper">
+        <h1 class="banner">”Disfruta de la experiencia de otros viajeros”</h1>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="site-main">
+      <section class="content">
+        <article class="article">.article</article>
+        <article class="article">.article</article>
+        <article class="article">.article</article>
+        <article class="article">.article</article>
+        <nav class="secondary-nav">.navegacion</nav>
+      </section>
+
+      <aside class="sidebar">
+        <div class="ad">.publicidad</div>
+        <div class="ad">.publicidad</div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-content">.pie</div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
